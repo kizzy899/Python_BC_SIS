@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学生信息管理系统</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Student Information Management System</p>
+        <h1>学生信息管理系统</h1>
+        <p class="summary">一个基于 Python 的学生信息管理与区块链操作记录示例，支持增删改查、学生列表和区块链记录查看。</p>
+      </div>
+      <div class="status-panel" aria-label="系统概览">
+        <div>
+          <span id="student-count">0</span>
+          <small>学生记录</small>
+        </div>
+        <div>
+          <span id="block-count">1</span>
+          <small>区块数量</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="sidebar" aria-label="系统功能">
+        <h2>功能菜单</h2>
+        <button type="button" data-action="add">+ 添加学生</button>
+        <button type="button" data-action="update">~ 更新学生</button>
+        <button type="button" data-action="delete">- 删除学生</button>
+        <button type="button" data-action="reset">↻ 重置演示</button>
+        <a class="doc-link" href="../docs/python程序设计的考核作业.pdf">查看作业 PDF</a>
+      </aside>
+
+      <section class="content-grid">
+        <section class="panel table-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Students</p>
+              <h2>学生列表</h2>
+            </div>
+            <span class="pill">docs/students.txt</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>姓名</th>
+                  <th>年龄</th>
+                  <th>性别</th>
+                  <th>成绩</th>
+                </tr>
+              </thead>
+              <tbody id="students-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Operation</p>
+              <h2>操作演示</h2>
+            </div>
+          </div>
+          <form id="student-form">
+            <label>ID<input id="student-id" required></label>
+            <label>姓名<input id="name" required></label>
+            <label>年龄<input id="age" type="number" min="1" required></label>
+            <label>性别<input id="gender" required></label>
+            <label>成绩<input id="score" type="number" min="0" max="100" step="0.1" required></label>
+            <button type="submit">保存演示记录</button>
+          </form>
+          <p id="message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="panel chain-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Blockchain</p>
+              <h2>区块链记录</h2>
+            </div>
+          </div>
+          <div id="blockchain" class="blockchain"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

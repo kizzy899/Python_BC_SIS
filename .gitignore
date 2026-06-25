@@ -1,0 +1,8 @@
+﻿__pycache__/
+*.pyc
+.coverage
+htmlcov/
+.pytest_cache/
+tests/tmp*/
+tests/*tmp*/
+.frontend-server*.log
